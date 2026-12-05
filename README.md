@@ -5,6 +5,7 @@ The question was not "does it work", but **where it stops working**, so I held o
 
 **Write-up:** [ACT Training: How I Achieved a 0% and a 85% Success Rate](https://porfinogeneta.substack.com/p/act-training-how-i-achieved-a-0-and?r=7apjic)
 · **Dataset:** [szymmon/pick_marker_20261124_175335](https://huggingface.co/datasets/szymmon/pick_marker_20261124_175335)
+· **Model:** [szymmon/act_so101_marker_held_out](https://huggingface.co/szymmon/act_so101_marker_held_out)
 
 ## Result
 
