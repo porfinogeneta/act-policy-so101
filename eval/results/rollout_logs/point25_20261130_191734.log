@@ -1,0 +1,49 @@
+W1130 19:17:39.658000 44957 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+objc[44957]: Class AVFFrameReceiver is implemented in both /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1054603a8) and /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1624d43a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[44957]: Class AVFAudioReceiver is implemented in both /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1054603f8) and /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1624d43f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+WARNING: Robot has the following self collisions in neutral position:
+  -base_link_2 collides with shoulder_link_2
+  -shoulder_link_0 collides with upper_arm_link_1
+  -upper_arm_link_0 collides with lower_arm_link_0
+  -lower_arm_link_2 collides with wrist_link_1
+  -wrist_link_0 collides with gripper_link_1
+  -gripper_link_0 collides with moving_jaw_so101_v1_link_0
+WARNING:lerobot.rollout.configs:sentry strategy forces streaming_encoding=True
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'mps'.
+INFO 2026-11-30 19:17:43 _rollout.py:245 Building rollout context...
+INFO 2026-11-30 19:17:43 /context.py:330 Loading policy from 'szymmon/act_so101_marker_held_out'...
+INFO 2026-11-30 19:17:44 /context.py:361 Policy loaded: type=act, device=mps
+INFO 2026-11-30 19:17:44 /context.py:392 Connecting robot (so100_follower)...
+WARNING 2026-11-30 19:17:47 a_opencv.py:490 Error reading frame in background thread for OpenCVCamera(2): OpenCVCamera(2) read failed (status=False).
+WARNING 2026-11-30 19:17:48 a_opencv.py:490 Error reading frame in background thread for OpenCVCamera(2): OpenCVCamera(2) read failed (status=False).
+Traceback (most recent call last):
+  File "/Users/szymon/Documents/robotics/act/eval/rollout_monitored.py", line 59, in <module>
+    main()
+  File "/Users/szymon/Documents/robotics/act/eval/rollout_monitored.py", line 55, in main
+    lr.main()
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/scripts/lerobot_rollout.py", line 278, in main
+    rollout()
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/configs/parser.py", line 438, in wrapper_inner
+    response = fn(cfg, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/scripts/lerobot_rollout.py", line 246, in rollout
+    ctx = build_rollout_context(cfg, shutdown_event)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/rollout/context.py", line 394, in build_rollout_context
+    robot.connect()
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/utils/decorators.py", line 39, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/robots/so_follower/so_follower.py", line 128, in connect
+    cam.connect()
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/utils/decorators.py", line 39, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/cameras/opencv/camera_opencv.py", line 182, in connect
+    self.async_read(timeout_ms=self.warmup_s * 1000)
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/utils/decorators.py", line 29, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/cameras/opencv/camera_opencv.py", line 570, in async_read
+    raise TimeoutError(
+TimeoutError: Timed out waiting for frame from camera OpenCVCamera(2) after 1000 ms. Read thread alive: True.

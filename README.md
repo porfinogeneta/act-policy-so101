@@ -1,105 +1,71 @@
-# Pen start-position coverage for the SO101 ACT dataset
+# ACT pick-and-place on a low-cost robot arm: how far does it generalize?
 
-Goal: check that the recorded episodes cover the workspace, i.e. where the pen was
-(x, y in the robot base frame) and how it was rotated, one point per episode.
+Imitation-learning project on the SO101 arm (Hugging Face LeRobot, ACT policy): pick a marker and drop it in a box.
+The question was not "does it work", but **where it stops working**, so I held out parts of the workspace and measured.
 
-Base frame: +X forward, +Y left, +Z up, units cm, origin at the robot base.
-Plot frame: forward = up, sideways = -Y, so the robot's left is negative and its right positive.
+**Write-up:** [ACT Training: How I Achieved a 0% and a 85% Success Rate](https://porfinogeneta.substack.com/p/act-training-how-i-achieved-a-0-and?r=7apjic)
+· **Dataset:** [szymmon/pick_marker_20261124_175335](https://huggingface.co/datasets/szymmon/pick_marker_20261124_175335)
 
-## Final method (dataset_coverage.py)
+## Result
 
-Position and rotation come from different sources.
+| Evaluation set | Successes | Success rate |
+|---|---|---|
+| In-distribution | 28 / 30 | 93.3% |
+| Orange: held-out middle of the workspace (interpolation) | 17 / 20 | 85.0% |
+| Purple: held-out left edge (out of distribution) | 0 / 10 | 0.0% |
 
-### Position: where the gripper closed on the pen
-1. Load the LeRobot dataset (`LeRobotDataset(repo_id)`), `action` and `observation.state` per episode.
-2. **Grip frame**: the first frame where the follower's gripper reading stays more than
-   `GRIP_GAP = 3` units above the commanded gripper action for `GRIP_HOLD = 10` consecutive
-   frames. When the jaws close on the pen the command goes to about 1 while the reported
-   position stays blocked at about 6.6, so the gap appears at the moment of grasping.
-3. **XY**: forward kinematics (placo through `lerobot.model.kinematics.RobotKinematics`,
-   URDF `so101_new_calib.urdf`, target `gripper_frame_link`) of the 5 arm joints in
-   `observation.state`, median over the 10 frames starting at the grip frame.
-4. **Outlier flags** (red in the plot, printed as `!! episode N: OUTLIER, <reasons>` and again
-   in a summary at the end of the run, reasons also in the CSV note column). An episode is
-   flagged if any of these holds:
-   - tip height above `Z_MAX = 2` cm (at grasp time the tip must be near the table);
-   - grip in the first `EARLY_FRAC = 20%` of the episode (the arm has barely moved);
-   - grip XY more than `CAM_DISAGREE = 8` cm from the camera-based XY of the pen (typical
-     agreement is 0-7 cm, so a larger gap means the grip frame or the image detection is wrong);
-   - no grip frame at all (status `none`, not plotted).
-   Not seeing the pen in either camera only adds a note (rotation is then missing).
+![success table](eval/results/success_table.png)
 
-### Rotation: from the camera image (homography)
-1. First frame of the episode, `cam_left` and `cam_right`, 640x480.
-2. `detect_marker.detect_pen`: dark-pixel threshold relative to the image median, cap blob
-   (solid, elongated, not touching the border), pen axis from SVD, walk along the axis to find
-   both ends, refit the axis from real pen pixels. All pixel sizes scale with width/1920.
-3. Pixel to table: per-camera homography (`calib.json`) mapping pixels to table XY. It was
-   fitted by `calibrate_cameras.py` + `fit_homography.py` from poses where the gripper tip
-   touched the table and its FK position was paired with the clicked tip pixel.
-4. Angle: 0 deg = along the base forward axis, counter-clockwise from above, -90..+90
-   (undirected). Direction arrow: far end to cap end.
-5. If both cameras see the pen the angles are averaged (doubled-angle average for the
-   undirected one), if only one does that one is used.
+The policy interpolates to unseen positions but does not extrapolate past the edge of the data.
+Caveat: the interpolation rate is probably inflated (the marker is long and reaches into covered regions, and it
+sometimes rolled into a known position when touched), see the write-up.
 
-The camera-based XY is still computed and stored in the CSV (`left_x`, `right_x`, ...) for
-comparison, but the plotted position is the grip position.
+Demo clips (2x speed, one per case) are in [`eval/results/rollouts_selected/`](eval/results/rollouts_selected/):
+success in-distribution (`ep06`), success interpolation (`ep34`), fail in-distribution (`ep50`), fail out-of-distribution (`ep23`).
 
-## Earlier method (locate_pen.py, live)
-Same detection, but the pen XY also came from the homography (averaged over both cameras).
-Used for the first live readings (`coverage.csv`). It was replaced because the calibration
-is limited: the FK tip height varied from about -2.8 cm (near the base) to -8.9 cm (far), so
-absolute XY can be off by a few cm, and the pen centre sits 0.5-1 cm above the table, which
-shifts it between cameras (typical disagreement 1-2 cm).
+## What I did (Google XYZ)
 
-## Scripts
-| file | purpose |
+- **Trained an ACT policy that grasps and places a marker at 93% in-distribution and 85% on unseen interpolation positions**,
+  measured over 60 real-robot trials, by recording 98 teleoperated episodes (3 cameras, 30 fps), holding out 43 of them
+  and training on the other 55 (one RTX 4090, about 2 h, about $2 of compute, tracked in Weights & Biases).
+- **Made the generalization test fair and reproducible**, measured by a fixed set of 60 evaluation positions
+  (30 in-distribution, 20 interpolation, 10 out-of-distribution) used for every model, by requiring every test point to lie outside
+  a 3x3 cm square around any training grasp and checking reachability with IK/FK before the robot moves.
+- **Quantified dataset coverage without extra hardware**, measured as a map of grasp positions for all 98 episodes
+  (with automatic outlier flags), by detecting the grasp frame from the gripper-vs-command gap, running forward kinematics
+  for XY, and fitting a camera-to-table homography to read the marker's angle.
+- **Automated the real-robot evaluation loop**, measured by one command per trial, by driving the arm to each point with IK,
+  confirming the pose with FK, then running the policy while logging the grasp position and the distance to the nearest training grasp.
+
+## Dataset and split
+
+| Training coverage map (grasp positions, forward kinematics) | Train / held-out split |
 |---|---|
-| `find_cameras.py` | probe camera indices, save test photos |
-| `gripper_position.py` | read-only FK of the follower (`--watch` for live) |
-| `calibrate_cameras.py`, `fit_homography.py` | build `calib.json` |
-| `detect_marker.py` | pen detection and annotation |
-| `locate_pen.py` | live reading from both cameras, appends to `coverage.csv` |
-| `dataset_coverage.py` | per-episode coverage from a dataset (this method) |
-| `plot_coverage.py` | draws the map from a CSV |
+| ![coverage](eval/data/all_points.png) | ![split](eval/data/split.png) |
 
-Run in the lerobot env:
+## Evaluation set
+
+Green = legal in-distribution cells, orange and purple = held-out regions, grey = rejected by the 3x3 cm rule,
+blue dots = training grasps, numbered circles = the 60 evaluation points (0.5 cm grid).
+
+![evaluation points](eval/results/legal_regions_3x3.png)
+
+## What I would do differently
+
+- Make the demonstrations more consistent (same grasp point, open the gripper later and less wide so it does not scoop the marker).
+- Use an object without a long axis (a cube) so rolling and overlap between regions do not blur the result.
+- Tie the 3x3 cm exclusion rule to the object size instead of a fixed number.
+- Add a top-down camera instead of the homography for marker position and angle.
+- Next: retrain on all data, then try VLA models.
+
+## Repo map
+
 ```
-~/anaconda3/envs/lerobot/bin/python dataset_coverage.py szymmon/pick_marker_20261124_175335
+helpers/   camera calibration (homography), marker detection, read-only FK of the arm
+eval/      dataset coverage, train/held-out split, evaluation point sampling, trial runner, results
+docs/      METHOD.md: detailed method notes (grasp detection, homography, outlier rules, evaluation plan)
+commands.md  LeRobot record / train / rollout commands
 ```
-Outputs: `dataset_coverage.csv`, `dataset_coverage.png`, `dataset_first_frames/` (annotated
-first frames).
 
-## Known limits
-- FK has a systematic offset (above), so absolute XY may be off by a few cm; spacing between
-  points is more reliable.
-- The grip point is where the jaws closed, not necessarily the pen centre.
-- The rotation is the pen's orientation before the arm moves; the grip angle itself is not used.
-- The gap rule can fire at the wrong time (episodes 17, 21, 25, 57 were flagged). A bad grip
-  that is low, late and close to the camera estimate would not be caught.
-- The homography is valid only at 640x480, on the table plane, inside the calibrated region.
-- Rows with status `none` have no grip; they are counted but not plotted.
-
-## Evaluation plan
-
-Success rate on the real robot is the metric (not validation loss). Fix the test positions
-before the first test and reuse them for every model, so differences come from the model.
-Log each placement with `locate_pen.py --live` and plot successes/failures on the coverage map.
-About 10-20 trials per condition.
-
-1. Hold out two regions: a middle hole (surrounded by training data, proposed sideways
-   -4..+4 cm, forward 22..34 cm) and the left edge (proposed sideways -20..-14 cm).
-2. Train on all the other episodes.
-3. Test in-distribution: fresh positions inside the training region (fixed in advance). This is
-   the gate: if it fails, the held-out results mean nothing.
-4. Test the held-out positions, middle hole and left edge. The edge will probably fail; that
-   shows where coverage has to end. The hole is the informative generalization test.
-5. Train on the whole dataset.
-6. Retest the same in-distribution positions as in step 3 (direct comparison between models).
-7. Retest the former hole and edge positions. They are now in the training data, so success
-   should rise; if it does not, coverage is not the problem.
-
-Notes: only step 3 gates the plan (do not make step 5 depend on held-out results). Pen
-rotation is mostly within +-30 deg of forward, so test rotated pens separately if that matters.
-Before training, check the flagged outlier episodes (87 and 97 have no grip; 17, 21, 25, 57,
-90, 95 have a suspicious grip position) in the video before removing them.
+Details of every evaluation script: [`eval/README.md`](eval/README.md). Tests: `pytest` from the repo root.
+Python environment: LeRobot (`lerobot` conda env). Real-robot scripts move the arm; read their docstrings and use `--dry-run` first.

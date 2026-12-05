@@ -1,0 +1,71 @@
+W1130 18:39:30.430000 35554 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+objc[35554]: Class AVFFrameReceiver is implemented in both /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1074843a8) and /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x168b543a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[35554]: Class AVFAudioReceiver is implemented in both /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1074843f8) and /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x168b543f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+WARNING: Robot has the following self collisions in neutral position:
+  -base_link_2 collides with shoulder_link_2
+  -shoulder_link_0 collides with upper_arm_link_1
+  -upper_arm_link_0 collides with lower_arm_link_0
+  -lower_arm_link_2 collides with wrist_link_1
+  -wrist_link_0 collides with gripper_link_1
+  -gripper_link_0 collides with moving_jaw_so101_v1_link_0
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'mps'.
+INFO 2026-11-30 18:39:33 _rollout.py:245 Building rollout context...
+INFO 2026-11-30 18:39:33 /context.py:330 Loading policy from 'szymmon/act_so101_marker_held_out'...
+INFO 2026-11-30 18:39:35 /context.py:361 Policy loaded: type=act, device=mps
+INFO 2026-11-30 18:39:35 /context.py:392 Connecting robot (so100_follower)...
+INFO 2026-11-30 18:39:38 a_opencv.py:195 OpenCVCamera(2) connected.
+WARNING 2026-11-30 18:39:39 a_opencv.py:490 Error reading frame in background thread for OpenCVCamera(2): OpenCVCamera(2) read failed (status=False).
+INFO 2026-11-30 18:39:42 a_opencv.py:195 OpenCVCamera(1) connected.
+INFO 2026-11-30 18:39:44 a_opencv.py:195 OpenCVCamera(0) connected.
+INFO 2026-11-30 18:39:44 follower.py:131 follower_arm SOFollower connected.
+INFO 2026-11-30 18:39:44 /context.py:395 Robot connected: so_follower
+INFO 2026-11-30 18:39:44 /context.py:400 Captured initial robot position (6 keys)
+INFO 2026-11-30 18:39:44 /context.py:575 Creating inference engine (type=sync)...
+INFO 2026-11-30 18:39:44 e/factory.py:99 Creating inference engine: sync
+INFO 2026-11-30 18:39:44 ence/sync.py:63 SyncInferenceEngine initialized (device=mps, action_keys=6)
+INFO 2026-11-30 18:39:44 /context.py:597 Rollout context assembled successfully
+INFO 2026-11-30 18:39:44 _rollout.py:249 Rollout strategy: base
+INFO 2026-11-30 18:39:44 _rollout.py:250 Robot: so100_follower | FPS: 30 | Duration: 60.0s
+INFO 2026-11-30 18:39:44 gies/core.py:96 Starting inference engine...
+INFO 2026-11-30 18:39:44 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-11-30 18:39:44 ence/sync.py:71 SyncInferenceEngine started (inline mode — no background thread)
+INFO 2026-11-30 18:39:44 ies/core.py:100 Inference engine started
+INFO 2026-11-30 18:39:44 gies/base.py:40 Base strategy ready
+INFO 2026-11-30 18:39:44 _rollout.py:263 Rollout setup complete, starting rollout...
+INFO 2026-11-30 18:39:44 gies/base.py:58 Base strategy control loop started
+WARNING 2026-11-30 18:39:48 le_timer.py:407 Control loop is running slower (6.1 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 18:39:52 le_timer.py:407 Control loop is running slower (6.3 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 18:39:55 le_timer.py:407 Control loop is running slower (6.8 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 18:39:58 le_timer.py:407 Control loop is running slower (6.2 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+GRIP at point 14: f=19.37 s=-7.93 z=-1.53 cm (5.50 cm from the target) | nearest training grip 1.75 cm away (chebyshev 1.28, at f=17.91 s=-6.96) | NOT fresh (a training grip is inside the 3x3 square)
+WARNING 2026-11-30 18:40:02 le_timer.py:407 Control loop is running slower (6.2 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 18:40:05 le_timer.py:407 Control loop is running slower (6.2 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 18:40:09 le_timer.py:407 Control loop is running slower (6.1 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 18:40:12 le_timer.py:407 Control loop is running slower (6.9 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 18:40:13 le_timer.py:407 Control loop is running slower (29.7 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-11-30 18:40:15 s/process.py:90  Shutdown signal 2 received. Cleaning up…
+INFO 2026-11-30 18:40:15 gies/base.py:87 Base strategy control loop ended
+INFO 2026-11-30 18:40:15 le_timer.py:606 Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 887 ticks, 886 judged
+  effective cadence: 28.58 Hz over 31.0 s measured
+  ticks over the 33.3 ms work budget: 9/886 (1.0%) — work mean 15.8 ms, worst 164.2 ms
+  ticks whose cadence slipped outside the loop body (sleep overshoot / CPU starvation while pacing): 7
+  loop-body steps (share of measured work):
+    observe      mean   1.64 ms · worst   6.06 ms ·  10.1% of work · 887 calls
+    process_obs  mean   0.20 ms · worst   2.48 ms ·   1.2% of work · 887 calls
+    infer        mean  13.88 ms · worst 454.04 ms ·  85.3% of work · 887 calls
+    send         mean   0.29 ms · worst   1.40 ms ·   1.8% of work · 887 calls
+    telemetry    mean   0.03 ms · worst   1.48 ms ·   0.2% of work · 887 calls
+    query        mean   0.01 ms · worst   0.16 ms ·   0.1% of work · 887 calls
+  pacing headroom: 18.7 ms slept per tick on average (max 27.5 ms) — near zero means the loop is saturated
+rollout ended (finished); grip logged -> /Users/szymon/Documents/robotics/act/eval/results/rollout_log.json
+INFO 2026-11-30 18:40:15 ies/core.py:209 Stopping inference engine...
+INFO 2026-11-30 18:40:15 ence/sync.py:75 SyncInferenceEngine stopped
+INFO 2026-11-30 18:40:15 ies/core.py:214 Returning robot to initial position before shutdown...
+INFO 2026-11-30 18:40:18 ies/core.py:220 Disconnecting robot...
+INFO 2026-11-30 18:40:19 a_opencv.py:634 OpenCVCamera(2) disconnected.
+WARNING 2026-11-30 18:40:20 a_opencv.py:490 Error reading frame in background thread for OpenCVCamera(0): OpenCVCamera(0) read failed (status=False).
+INFO 2026-11-30 18:40:21 a_opencv.py:634 OpenCVCamera(1) disconnected.
+INFO 2026-11-30 18:40:21 a_opencv.py:634 OpenCVCamera(0) disconnected.
+INFO 2026-11-30 18:40:21 follower.py:262 follower_arm SOFollower disconnected.
+INFO 2026-11-30 18:40:21 gies/base.py:96 Base strategy teardown complete
+INFO 2026-11-30 18:40:21 _rollout.py:272 Rollout finished

@@ -1,0 +1,47 @@
+W1130 19:35:33.865000 49628 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+objc[49628]: Class AVFFrameReceiver is implemented in both /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x11145c3a8) and /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x165a7c3a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[49628]: Class AVFAudioReceiver is implemented in both /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x11145c3f8) and /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x165a7c3f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+WARNING: Robot has the following self collisions in neutral position:
+  -base_link_2 collides with shoulder_link_2
+  -shoulder_link_0 collides with upper_arm_link_1
+  -upper_arm_link_0 collides with lower_arm_link_0
+  -lower_arm_link_2 collides with wrist_link_1
+  -wrist_link_0 collides with gripper_link_1
+  -gripper_link_0 collides with moving_jaw_so101_v1_link_0
+WARNING:lerobot.rollout.configs:sentry strategy forces streaming_encoding=True
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'mps'.
+INFO 2026-11-30 19:35:37 _rollout.py:245 Building rollout context...
+INFO 2026-11-30 19:35:37 /context.py:330 Loading policy from 'szymmon/act_so101_marker_held_out'...
+INFO 2026-11-30 19:35:38 /context.py:361 Policy loaded: type=act, device=mps
+INFO 2026-11-30 19:35:38 /context.py:392 Connecting robot (so100_follower)...
+INFO 2026-11-30 19:35:41 a_opencv.py:195 OpenCVCamera(2) connected.
+WARNING 2026-11-30 19:35:43 a_opencv.py:490 Error reading frame in background thread for OpenCVCamera(2): OpenCVCamera(2) read failed (status=False).
+INFO 2026-11-30 19:35:45 a_opencv.py:195 OpenCVCamera(1) connected.
+INFO 2026-11-30 19:35:48 a_opencv.py:195 OpenCVCamera(0) connected.
+INFO 2026-11-30 19:35:48 follower.py:131 follower_arm SOFollower connected.
+INFO 2026-11-30 19:35:48 /context.py:395 Robot connected: so_follower
+INFO 2026-11-30 19:35:48 /context.py:400 Captured initial robot position (6 keys)
+INFO 2026-11-30 19:35:48 /context.py:500 Setting up dataset (repo_id=szymmon/rollout_act_so101_marker_held_out)...
+Traceback (most recent call last):
+  File "/Users/szymon/Documents/robotics/act/eval/rollout_monitored.py", line 59, in <module>
+    main()
+  File "/Users/szymon/Documents/robotics/act/eval/rollout_monitored.py", line 55, in main
+    lr.main()
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/scripts/lerobot_rollout.py", line 278, in main
+    rollout()
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/configs/parser.py", line 438, in wrapper_inner
+    response = fn(cfg, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/scripts/lerobot_rollout.py", line 246, in rollout
+    ctx = build_rollout_context(cfg, shutdown_event)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/rollout/context.py", line 505, in build_rollout_context
+    dataset = LeRobotDataset.resume(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/szymon/Documents/robotics/lerobot/src/lerobot/datasets/lerobot_dataset.py", line 943, in resume
+    raise ValueError(
+ValueError: resume() requires an explicit 'root' directory because it creates a DatasetWriter. Writing into the revision-safe Hub snapshot cache (used when root=None) would corrupt the shared cache. Please provide a local directory path.
+INFO 2026-11-30 19:35:48 a_opencv.py:634 OpenCVCamera(2) disconnected.
+INFO 2026-11-30 19:35:50 a_opencv.py:634 OpenCVCamera(1) disconnected.
+INFO 2026-11-30 19:35:50 a_opencv.py:634 OpenCVCamera(0) disconnected.
+INFO 2026-11-30 19:35:50 follower.py:262 follower_arm SOFollower disconnected.

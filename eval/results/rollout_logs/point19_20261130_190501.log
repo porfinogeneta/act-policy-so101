@@ -1,0 +1,153 @@
+W1130 19:05:06.261000 41366 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+objc[41366]: Class AVFFrameReceiver is implemented in both /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x102a843a8) and /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1657703a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[41366]: Class AVFAudioReceiver is implemented in both /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x102a843f8) and /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1657703f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+WARNING: Robot has the following self collisions in neutral position:
+  -base_link_2 collides with shoulder_link_2
+  -shoulder_link_0 collides with upper_arm_link_1
+  -upper_arm_link_0 collides with lower_arm_link_0
+  -lower_arm_link_2 collides with wrist_link_1
+  -wrist_link_0 collides with gripper_link_1
+  -gripper_link_0 collides with moving_jaw_so101_v1_link_0
+WARNING:lerobot.rollout.configs:sentry strategy forces streaming_encoding=True
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'mps'.
+INFO 2026-11-30 19:05:09 _rollout.py:245 Building rollout context...
+INFO 2026-11-30 19:05:09 /context.py:330 Loading policy from 'szymmon/act_so101_marker_held_out'...
+INFO 2026-11-30 19:05:10 /context.py:361 Policy loaded: type=act, device=mps
+INFO 2026-11-30 19:05:10 /context.py:392 Connecting robot (so100_follower)...
+INFO 2026-11-30 19:05:13 a_opencv.py:195 OpenCVCamera(2) connected.
+WARNING 2026-11-30 19:05:14 a_opencv.py:490 Error reading frame in background thread for OpenCVCamera(2): OpenCVCamera(2) read failed (status=False).
+WARNING 2026-11-30 19:05:15 a_opencv.py:490 Error reading frame in background thread for OpenCVCamera(2): OpenCVCamera(2) read failed (status=False).
+INFO 2026-11-30 19:05:17 a_opencv.py:195 OpenCVCamera(1) connected.
+INFO 2026-11-30 19:05:19 a_opencv.py:195 OpenCVCamera(0) connected.
+INFO 2026-11-30 19:05:19 follower.py:131 follower_arm SOFollower connected.
+INFO 2026-11-30 19:05:19 /context.py:395 Robot connected: so_follower
+INFO 2026-11-30 19:05:19 /context.py:400 Captured initial robot position (6 keys)
+INFO 2026-11-30 19:05:19 /context.py:500 Setting up dataset (repo_id=szymmon/rollout_act_so101_marker_held_out)...
+objc[41366]: Class AVFFrameReceiver is implemented in both /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x102a843a8) and /opt/homebrew/Cellar/ffmpeg/8.0_1/lib/libavdevice.62.1.100.dylib (0x366b20328). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[41366]: Class AVFAudioReceiver is implemented in both /Users/szymon/anaconda3/envs/lerobot/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x102a843f8) and /opt/homebrew/Cellar/ffmpeg/8.0_1/lib/libavdevice.62.1.100.dylib (0x366b20378). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+INFO 2026-11-30 19:05:19 /context.py:547 Dataset ready: szymmon/rollout_act_so101_marker_held_out_20261130_190519 (0 existing episodes)
+INFO 2026-11-30 19:05:20 /context.py:575 Creating inference engine (type=sync)...
+INFO 2026-11-30 19:05:20 e/factory.py:99 Creating inference engine: sync
+INFO 2026-11-30 19:05:20 ence/sync.py:63 SyncInferenceEngine initialized (device=mps, action_keys=6)
+INFO 2026-11-30 19:05:20 /context.py:597 Rollout context assembled successfully
+INFO 2026-11-30 19:05:20 _rollout.py:249 Rollout strategy: sentry
+INFO 2026-11-30 19:05:20 _rollout.py:250 Robot: so100_follower | FPS: 30 | Duration: 60.0s
+INFO 2026-11-30 19:05:20 gies/core.py:96 Starting inference engine...
+INFO 2026-11-30 19:05:20 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-11-30 19:05:20 ence/sync.py:71 SyncInferenceEngine started (inline mode — no background thread)
+INFO 2026-11-30 19:05:20 ies/core.py:100 Inference engine started
+INFO 2026-11-30 19:05:20 es/sentry.py:92 Sentry strategy ready (episode_duration=1820s, upload_every=5 eps)
+INFO 2026-11-30 19:05:20 _rollout.py:263 Rollout setup complete, starting rollout...
+INFO 2026-11-30 19:05:20 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	Apple LLVM 15.0.0 (clang-1500.3.9.4)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:06:26
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 4
+Svt[info]: Number of PPCS 59
+Svt[info]: [asm level on system : up to neon_i8mm]
+Svt[info]: [asm level selected : up to neon_i8mm]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	Apple LLVM 15.0.0 (clang-1500.3.9.4)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:06:26
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 4
+Svt[info]: Number of PPCS 59
+Svt[info]: [asm level on system : up to neon_i8mm]
+Svt[info]: [asm level selected : up to neon_i8mm]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	Apple LLVM 15.0.0 (clang-1500.3.9.4)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:06:26
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 4
+Svt[info]: Number of PPCS 59
+Svt[info]: [asm level on system : up to neon_i8mm]
+Svt[info]: [asm level selected : up to neon_i8mm]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+WARNING 2026-11-30 19:05:20 le_timer.py:407 Control loop is running slower (13.9 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 19:05:23 le_timer.py:407 Control loop is running slower (6.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 19:05:27 le_timer.py:407 Control loop is running slower (6.7 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 19:05:30 le_timer.py:407 Control loop is running slower (6.7 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+GRIP at point 19: f=27.34 s=-8.39 z=-3.08 cm (1.29 cm from the target) | nearest training grip 1.27 cm away (chebyshev 0.99, at f=28.33 s=-7.59) | NOT fresh (a training grip is inside the 3x3 square)
+WARNING 2026-11-30 19:05:34 le_timer.py:407 Control loop is running slower (6.7 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 19:05:37 le_timer.py:407 Control loop is running slower (6.7 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 19:05:41 le_timer.py:407 Control loop is running slower (6.7 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 19:05:44 le_timer.py:407 Control loop is running slower (6.7 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 19:05:48 le_timer.py:407 Control loop is running slower (6.7 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-30 19:05:51 le_timer.py:407 Control loop is running slower (6.8 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-11-30 19:05:52 s/process.py:90  Shutdown signal 2 received. Cleaning up…
+INFO 2026-11-30 19:05:52 s/sentry.py:193 Sentry control loop ended
+INFO 2026-11-30 19:05:52 le_timer.py:606 Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 933 ticks, 932 judged
+  effective cadence: 28.65 Hz over 32.5 s measured
+  ticks over the 33.3 ms work budget: 10/932 (1.1%) — work mean 12.5 ms, worst 151.7 ms
+  loop-body steps (share of measured work):
+    observe      mean   1.22 ms · worst  14.50 ms ·   9.5% of work · 933 calls
+    process_obs  mean   0.01 ms · worst   0.02 ms ·   0.1% of work · 933 calls
+    infer        mean  11.16 ms · worst 397.01 ms ·  86.6% of work · 933 calls
+    send         mean   0.09 ms · worst   0.33 ms ·   0.7% of work · 933 calls
+    telemetry    mean   0.01 ms · worst   0.35 ms ·   0.1% of work · 933 calls
+    record       mean   0.34 ms · worst   2.26 ms ·   2.6% of work · 933 calls
+    query        mean   0.00 ms · worst   0.01 ms ·   0.0% of work · 933 calls
+  pacing headroom: 22.0 ms slept per tick on average (max 27.6 ms) — near zero means the loop is saturated
+INFO 2026-11-30 19:05:52 s/sentry.py:228 Saving the segment's final (partial) episode
+
+Map:   0%|          | 0/933 [00:00<?, ? examples/s]
+Map:  59%|█████▉    | 549/933 [00:00<00:00, 5075.21 examples/s]
+Map: 100%|██████████| 933/933 [00:00<00:00, 5197.60 examples/s]
+[mp4 @ 0x365ca9d50] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x37fe5f250] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-30 19:05:53 ls/utils.py:150 Episode 1 saved
+rollout ended (finished); grip logged -> /Users/szymon/Documents/robotics/act/eval/results/rollout_log.json
+INFO 2026-11-30 19:05:53 s/sentry.py:260 Stopping sentry recording
+INFO 2026-11-30 19:05:53 ls/utils.py:150 Stopping sentry recording
+INFO 2026-11-30 19:05:53 s/sentry.py:265 Shutting down push executor (waiting for pending pushes)...
+INFO 2026-11-30 19:05:53 s/sentry.py:275 Finalizing dataset...
+INFO 2026-11-30 19:05:53 s/sentry.py:283 Pushing final dataset to hub...
+INFO 2026-11-30 19:05:57 s/sentry.py:289 Dataset uploaded to hub
+INFO 2026-11-30 19:05:57 ls/utils.py:150 Dataset uploaded to hub
+INFO 2026-11-30 19:05:57 ies/core.py:209 Stopping inference engine...
+INFO 2026-11-30 19:05:57 ence/sync.py:75 SyncInferenceEngine stopped
+INFO 2026-11-30 19:05:57 ies/core.py:214 Returning robot to initial position before shutdown...
+INFO 2026-11-30 19:06:00 ies/core.py:220 Disconnecting robot...
+INFO 2026-11-30 19:06:00 a_opencv.py:634 OpenCVCamera(2) disconnected.
+WARNING 2026-11-30 19:06:01 a_opencv.py:490 Error reading frame in background thread for OpenCVCamera(0): OpenCVCamera(0) read failed (status=False).
+INFO 2026-11-30 19:06:02 a_opencv.py:634 OpenCVCamera(1) disconnected.
+INFO 2026-11-30 19:06:02 a_opencv.py:634 OpenCVCamera(0) disconnected.
+INFO 2026-11-30 19:06:02 follower.py:262 follower_arm SOFollower disconnected.
+INFO 2026-11-30 19:06:02 s/sentry.py:296 Sentry strategy teardown complete
+INFO 2026-11-30 19:06:02 _rollout.py:272 Rollout finished
