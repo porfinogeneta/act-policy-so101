@@ -21,6 +21,10 @@ The policy interpolates to unseen positions but does not extrapolate past the ed
 Caveat: the interpolation rate is probably inflated (the marker is long and reaches into covered regions, and it
 sometimes rolled into a known position when touched), see the write-up.
 
+![demo: episodes 3, 16, 25 at 2x speed](eval/results/demo/demo_ep3_16_25_2x.gif)
+
+*Rollouts of episodes 3, 16 and 25 (left and right camera), 2x speed. Full-quality video: [`demo_ep3_16_25_2x.mp4`](eval/results/demo/demo_ep3_16_25_2x.mp4).*
+
 Demo clips (2x speed, one per case) are in [`eval/results/rollouts_selected/`](eval/results/rollouts_selected/):
 success in-distribution (`ep06`), success interpolation (`ep34`), fail in-distribution (`ep50`), fail out-of-distribution (`ep23`).
 
